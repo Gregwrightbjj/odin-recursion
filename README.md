@@ -1,45 +1,91 @@
 # Project 14 · Odin Recursion
 
-This terminal project practices solving a problem by giving a smaller version of it to the same function. Node.js runs the JavaScript files and checks their answers. Fibonacci builds the same list with a loop and with recursion. Merge Sort puts a list in order by sorting and joining smaller pieces. [The Odin Project assignment](https://www.theodinproject.com/lessons/javascript-recursion)
+This project answers two questions. How do you build a list when each new number depends on the two before it? How do you sort a list by sorting smaller pieces first? Both exercises let you see **recursion** in action. Recursion is when a function calls itself with a smaller job. A **base case** is a job small enough that the function can answer it immediately. [Odin’s project assignment](https://www.theodinproject.com/lessons/javascript-recursion)
 
-## Run Fibonacci
+| Script | What you should see |
+| --- | --- |
+| `fibonacci.js` | The loop and recursive function both pass five input lengths, for **10 checks** in total. |
+| `fibonacci.js --trace` | **Seven** call messages, followed by **eight** Fibonacci numbers. |
+| `merge-sort.js` | **Five** sorted results. The checks also confirm each original list stayed in its original order. |
 
-Open Ubuntu WSL in your `odin-recursion` folder.
+[Setup](#set-up-in-ubuntu-wsl) · [Fibonacci](#fibonacci-two-ways) · [Merge Sort](#merge-sort) · [Troubleshooting](#if-you-get-stuck) · [Full walkthrough with commented code and diagrams](https://github.com/Gregwrightbjj/Full_Stack/blob/main/PROJECT_CHEAT_SHEETS/odin-recursion.md)
+
+## Set up in Ubuntu WSL
+
+You need **Node.js**, which runs JavaScript in the terminal, and **Git** if you want to clone the repo. We used a plain GitHub repo for this project. Node.js runs both scripts directly and supplies the built-in assertions that check their answers. An **assertion** compares the answer you got with the one you expected and stops the script if they differ.
+
+If you already cloned the repo, open its `odin-recursion` folder in WSL. For a fresh copy, start in the folder where you want the repo and run the first two commands as well.
 
 ```bash
-# Test five lengths with both Fibonacci functions. Expect 10 checks passed.
+# For a fresh copy, clone over SSH. Expect a new odin-recursion folder.
+git clone git@github.com:Gregwrightbjj/odin-recursion.git
+
+# Enter the cloned project so Node can find the two scripts by name.
+cd odin-recursion
+
+# Check that Node runs. Expect a version beginning with v.
+node --version
+
+# Confirm you are in the project. Expect both scripts and README.md.
+ls -- fibonacci.js merge-sort.js README.md
+```
+
+## Fibonacci two ways
+
+Fibonacci starts with `0` and `1`. Each number after that is the sum of the previous two. When you ask for five terms, you get `[0, 1, 1, 2, 3]`. The input `5` means “give me five numbers.”
+
+| Moment | Loop in `fibs(5)` | Recursion in `fibsRec(5)` |
+| --- | --- | --- |
+| Get started | Start an empty list. Keep `0` and `1` ready to use. | Ask for four terms, then three, then two. |
+| Reach `[0, 1]` | Two passes have added the first two numbers. | The call for two terms gives back `[0, 1]` in one step. |
+| Finish the list | Add one number per pass until the list has five. | As the answers come back, the waiting calls add `1`, then `2`, then `3`. |
+
+**How to read it.** Follow one column from top to bottom. The loop adds to the list as it goes. The recursive version asks for smaller lists first, then adds the missing numbers on the way back.
+
+```bash
+# Test 0, 1, 2, 5, and 8 terms with both functions. Expect "Fibonacci: 10 checks passed."
 node fibonacci.js
 
-# Show when the recursive calls start. Expect seven messages and then eight numbers.
+# Watch the calls start. Expect seven trace lines and then the eight-number list.
 node fibonacci.js --trace
 ```
 
-## What those results mean
+**What you just did.** The regular run checked both functions against the same expected lists. In trace mode, the messages count **calls**, from `fibsRec(8)` down to `fibsRec(2)`. The list at the end counts **numbers**. The call for two returns `[0, 1]` together, and each of the six waiting calls adds one number. That’s how seven calls give you eight numbers.
 
-Both functions return five numbers when you pass `5`, giving `[0, 1, 1, 2, 3]`. The loop adds one number per turn. The recursive version asks for a shorter list and adds one number after that list comes back. For example, the call for three gets `[0, 1]` from the call for two, adds `0 + 1`, and returns `[0, 1, 1]`.
+## Merge Sort
 
-In the regular run, the script checks both functions at five lengths, giving ten checks. The trace run calls `fibsRec(8)` once. Each call prints its message as it starts, from eight down to two. The call for two returns `[0, 1]` together. Six waiting calls add one number each, so the last line shows eight terms.
+Merge Sort splits a list into halves until each piece is small enough to answer right away. A list with zero or one number is already sorted. Once two halves are sorted, the `merge` helper makes one new list by taking the smaller of the two numbers at the front.
 
-If Node says it cannot find `fibonacci.js`, check that you are inside `odin-recursion` and the file is saved there. If an assertion fails, compare the expected list with the actual list printed in the error.
+```mermaid
+flowchart TD
+  A["Start with [4, 1, 3, 2]"] --> B["Left half [4, 1]"]
+  A --> C["Right half [3, 2]"]
+  B --> D["Split into [4] and [1], then merge to [1, 4]"]
+  C --> E["Split into [3] and [2], then merge to [2, 3]"]
+  D --> F["Merge to [1, 2, 3, 4]"]
+  E --> F
+```
 
-## Run Merge Sort
+**How to read it.** Start at the top. The two branches show the lists that get sorted separately. At the bottom, compare the fronts of `[1, 4]` and `[2, 3]`. Take `1`, then compare `4` with `2`. Take `2`, then `3`, then copy the remaining `4`.
 
 ```bash
-# Run Odin’s five sorting cases. Expect 5 cases passed and unchanged input lists.
+# Run Odin’s five sorting cases. Expect "Merge Sort: 5 cases passed. All inputs stayed unchanged."
 node merge-sort.js
 ```
 
-### What you just did
+**What you just did.** Node checked an empty list, a one-number list, an already sorted list, and two unsorted lists. One unsorted case contains two `1`s. The answer keeps both. For every case, Node also checks the input against a saved copy, which confirms sorting gave back a new result while keeping the original values in their original order.
 
-`mergeSort` splits `[4, 1, 3, 2]` and sorts the two halves. `merge` takes the smallest unused number from `[1, 4]` and `[2, 3]` until the new result is `[1, 2, 3, 4]`. In the terminal, `5 cases passed` means Node checked the returned order and the original input order for all five examples. That includes a list with two `1`s, so the sort keeps both copies.
+## Project files
 
-Fibonacci asks for one shorter list and adds a number. Merge Sort asks for two sorted halves and joins the answers. [Full project walkthrough](https://github.com/Gregwrightbjj/Full_Stack/blob/main/PROJECT_CHEAT_SHEETS/odin-recursion.md)
+| File | What it does |
+| --- | --- |
+| [fibonacci.js](fibonacci.js) | Defines the two Fibonacci functions, compares their answers against five expected lists, and runs the optional trace. |
+| [merge-sort.js](merge-sort.js) | Defines the split-and-sort function and the merge helper, then checks sorted results and original inputs. |
 
 ## If you get stuck
 
 | What you see | What it means | What to check first |
 | --- | --- | --- |
-| The trace prints seven messages and returns eight terms. | That is expected. The call for two terms returns `0` and `1` together. | Count the entries on the final line. The earlier lines count calls from eight down to two. |
-| Merge Sort returns the right order but reports an assertion error. | The original list may have changed. The tests also check that the input stayed as it was. | Compare the terminal’s actual and expected arrays. If it shows the original input changed, check whether splitting or merging writes into that input. |
-
-**How to read it.** Compare the normal result and the trace separately. In the trace, each message counts a function call. The last line contains the numbers the function returned.
+| Node says it cannot find a script. | The terminal may be in the wrong folder or the file may have a different name. | Confirm your terminal is in `odin-recursion` and use the file listing in the setup section to check both names. |
+| The trace prints seven messages and returns eight terms. | The call for two returns both starting numbers. | Look for `0` and `1` at the start of the final list. |
+| Node prints an assertion error. | A result differs from a list the script expected. | Read the actual and expected arrays in the error. For Merge Sort, check whether the failed assertion compares the sorted result or the original input. |
