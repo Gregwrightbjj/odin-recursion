@@ -1,6 +1,6 @@
 # Project 14 · Odin Recursion
 
-This terminal project practices solving a problem by giving a smaller version of it to the same function. Node.js runs the JavaScript file and checks its answers. The first checkpoint is Fibonacci, where a loop and a recursive function build the same list. [The Odin Project assignment](https://www.theodinproject.com/lessons/javascript-recursion)
+This terminal project practices solving a problem by giving a smaller version of it to the same function. Node.js runs the JavaScript files and checks their answers. Fibonacci builds the same list with a loop and with recursion. Merge Sort puts a list in order by sorting and joining smaller pieces. [The Odin Project assignment](https://www.theodinproject.com/lessons/javascript-recursion)
 
 ## Run Fibonacci
 
@@ -22,6 +22,24 @@ In the regular run, the script checks both functions at five lengths, giving ten
 
 If Node says it cannot find `fibonacci.js`, check that you are inside `odin-recursion` and the file is saved there. If an assertion fails, compare the expected list with the actual list printed in the error.
 
-## Next checkpoint
+## Run Merge Sort
 
-Merge Sort will use the same smaller-problem idea to sort a list. [Project walkthrough](https://github.com/Gregwrightbjj/Full_Stack/blob/main/PROJECT_CHEAT_SHEETS/odin-recursion.md)
+```bash
+# Run Odin’s five sorting cases. Expect 5 cases passed and unchanged input lists.
+node merge-sort.js
+```
+
+### What you just did
+
+`mergeSort` splits `[4, 1, 3, 2]` and sorts the two halves. `merge` takes the smallest unused number from `[1, 4]` and `[2, 3]` until the new result is `[1, 2, 3, 4]`. In the terminal, `5 cases passed` means Node checked the returned order and the original input order for all five examples. That includes a list with two `1`s, so the sort keeps both copies.
+
+Fibonacci asks for one shorter list and adds a number. Merge Sort asks for two sorted halves and joins the answers. [Full project walkthrough](https://github.com/Gregwrightbjj/Full_Stack/blob/main/PROJECT_CHEAT_SHEETS/odin-recursion.md)
+
+## If you get stuck
+
+| What you see | What it means | What to check first |
+| --- | --- | --- |
+| The trace prints seven messages and returns eight terms. | That is expected. The call for two terms returns `0` and `1` together. | Count the entries on the final line. The earlier lines count calls from eight down to two. |
+| Merge Sort returns the right order but reports an assertion error. | The original list may have changed. The tests also check that the input stayed as it was. | Compare the terminal’s actual and expected arrays. If it shows the original input changed, check whether splitting or merging writes into that input. |
+
+**How to read it.** Compare the normal result and the trace separately. In the trace, each message counts a function call. The last line contains the numbers the function returned.
