@@ -30,6 +30,8 @@ node --version
 ls -- fibonacci.js merge-sort.js README.md
 ```
 
+**What these commands do.** Git downloads the repository and its history into `odin-recursion`. The folder changes put the following project commands inside the clone. The version command prints what this terminal is actually running. The listing confirms whether the named files exist in that folder.
+
 ## Fibonacci two ways
 
 Fibonacci starts with `0` and `1`. Each number after that is the sum of the previous two. When you ask for five terms, you get `[0, 1, 1, 2, 3]`. The input `5` means “give me five numbers.”
@@ -75,12 +77,16 @@ node merge-sort.js
 
 **What you just did.** Node checked an empty list, a one-number list, an already sorted list, and two unsorted lists. One unsorted case contains two `1`s. The answer keeps both. For every case, Node also checks the input against a saved copy, which confirms sorting gave back a new result while keeping the original values in their original order.
 
+**Why these two jobs use recursion differently.** Fibonacci asks for one smaller list and adds the next number when that answer comes back. Merge Sort asks for two sorted halves, then joins them in order. Divide and conquer here means split a big sorting problem into smaller problems, sort those pieces, and combine the answers. Both need a stopping point. Two Fibonacci terms already have a known answer, and a Merge Sort piece with a single item is already sorted.
+
 ## Project files
 
 | File | What it does |
 | --- | --- |
 | [fibonacci.js](fibonacci.js) | Defines the two Fibonacci functions, compares their answers against five expected lists, and runs the optional trace. |
 | [merge-sort.js](merge-sort.js) | Defines the split-and-sort function and the merge helper, then checks sorted results and original inputs. |
+
+**Follow one example.** Walk through what would happen if you called `fibsRec(3)`. First it asks `fibsRec(2)` for a shorter list. That smaller call hands back `[0, 1]` immediately. The waiting call adds `0 + 1` to the end and returns `[0, 1, 1]`. That is **two calls** and **three numbers**, because the smallest call supplies two numbers together.
 
 ## If you get stuck
 
