@@ -95,3 +95,7 @@ node merge-sort.js
 | Node says it cannot find a script. | The terminal may be in the wrong folder or the file may have a different name. | Confirm your terminal is in `odin-recursion` and use the file listing in the setup section to check both names. |
 | The trace prints seven messages and returns eight terms. | The call for two returns both starting numbers. | Look for `0` and `1` at the start of the final list. |
 | Node prints an assertion error. | A result differs from a list the script expected. | Read the actual and expected arrays in the error. For Merge Sort, check whether the failed assertion compares the sorted result or the original input. |
+
+## What you just did
+
+You solved two jobs by making them smaller. The loop and recursive Fibonacci versions both give `[0, 1, 1, 2, 3]` for five terms. Merge Sort splits a list, sorts the smaller halves, and joins them by taking the next smallest number. Passing the checks shows the methods give the expected answers.
