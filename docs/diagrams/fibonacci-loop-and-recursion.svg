@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" role="img" aria-labelledby="title desc">
+  <title id="title">Fibonacci with a loop and with recursion</title>
+  <desc id="desc">The loop starts with an empty list and appends 0, 1, 1, 2, and 3 in five turns. The recursive function makes calls from five down to two, then the calls return with lists that grow from two terms to five. Both return 0, 1, 1, 2, 3.</desc>
+  <style>
+    text { font-family: 'Segoe UI', Arial, sans-serif; fill: #142d43; }
+    .small { font-size: 17px; }
+    .heading { font-size: 24px; font-weight: 700; }
+    .row { font-family: Consolas, 'Courier New', monospace; font-size: 19px; }
+    .label { font-size: 16px; font-weight: 700; }
+  </style>
+  <rect width="900" height="500" rx="18" fill="#edf3f8"/>
+  <rect x="18" y="18" width="418" height="410" rx="14" fill="#fff" stroke="#a6b8c9"/>
+  <rect x="464" y="18" width="418" height="410" rx="14" fill="#fff" stroke="#a6b8c9"/>
+  <text x="39" y="56" class="heading">Loop · fibs(5)</text>
+  <text x="485" y="56" class="heading">Recursion · fibsRec(5)</text>
+  <text x="39" y="87" class="small">One call adds one term per turn.</text>
+  <text x="485" y="87" class="small">Four calls work on shorter requests.</text>
+  <rect x="39" y="105" width="377" height="42" rx="7" fill="#e0eef8"/>
+  <text x="54" y="132" class="row">Start: []</text>
+  <g class="row">
+    <text x="54" y="188">1. Add 0 → [0]</text>
+    <text x="54" y="230">2. Add 1 → [0, 1]</text>
+    <text x="54" y="272">3. Add 1 → [0, 1, 1]</text>
+    <text x="54" y="314">4. Add 2 → [0, 1, 1, 2]</text>
+    <text x="54" y="356">5. Add 3 → [0, 1, 1, 2, 3]</text>
+  </g>
+  <text x="54" y="400" class="label">Return the list after turn 5.</text>
+  <rect x="485" y="105" width="377" height="74" rx="7" fill="#e0eef8"/>
+  <text x="501" y="130" class="label">CALLS · ask for fewer terms</text>
+  <text x="501" y="159" class="row">5 → 4 → 3 → 2</text>
+  <rect x="485" y="191" width="377" height="46" rx="7" fill="#f6eacb"/>
+  <text x="501" y="220" class="row">Base case: 2 returns [0, 1]</text>
+  <rect x="485" y="249" width="377" height="161" rx="7" fill="#e0f1e7"/>
+  <text x="501" y="276" class="label">RETURNS · finish the waiting calls</text>
+  <g class="row">
+    <text x="501" y="309">3 adds 1 → [0, 1, 1]</text>
+    <text x="501" y="344">4 adds 2 → [0, 1, 1, 2]</text>
+    <text x="501" y="379">5 adds 3 → [0, 1, 1, 2, 3]</text>
+  </g>
+  <rect x="18" y="444" width="864" height="39" rx="9" fill="#143755"/>
+  <text x="450" y="470" text-anchor="middle" class="row" style="fill:#fff">Both return [0, 1, 1, 2, 3]</text>
+</svg>

@@ -2,13 +2,15 @@
 
 This project answers two questions. How do you build a list when each new number depends on the two before it? How do you sort a list by sorting smaller pieces first? Both exercises let you see **recursion** in action. Recursion is when a function calls itself with a smaller job. A **base case** is a job small enough that the function can answer it immediately. [Odin’s project assignment](https://www.theodinproject.com/lessons/javascript-recursion)
 
+**Project walkthrough** [Open the step-by-step guide](https://github.com/Gregwrightbjj/Full_Stack/blob/main/PROJECT_CHEAT_SHEETS/odin-recursion.md)
+
 | Script | What you should see |
 | --- | --- |
 | `fibonacci.js` | The loop and recursive function both pass five input lengths, for **10 checks** in total. |
 | `fibonacci.js --trace` | **Seven** call messages, followed by **eight** Fibonacci numbers. |
 | `merge-sort.js` | **Five** sorted results. The checks also confirm each original list stayed in its original order. |
 
-[Setup](#set-up-in-ubuntu-wsl) · [Fibonacci](#fibonacci-two-ways) · [Merge Sort](#merge-sort) · [Troubleshooting](#if-you-get-stuck) · [Full walkthrough with commented code and diagrams](https://github.com/Gregwrightbjj/Full_Stack/blob/main/PROJECT_CHEAT_SHEETS/odin-recursion.md)
+[Setup](#set-up-in-ubuntu-wsl) · [Fibonacci](#fibonacci-two-ways) · [Merge Sort](#merge-sort) · [Troubleshooting](#if-you-get-stuck)
 
 ## Set up in Ubuntu WSL
 
@@ -36,13 +38,9 @@ ls -- fibonacci.js merge-sort.js README.md
 
 Fibonacci starts with `0` and `1`. Each number after that is the sum of the previous two. When you ask for five terms, you get `[0, 1, 1, 2, 3]`. The input `5` means “give me five numbers.”
 
-| Moment | Loop in `fibs(5)` | Recursion in `fibsRec(5)` |
-| --- | --- | --- |
-| Get started | Start an empty list. Keep `0` and `1` ready to use. | Ask for four terms, then three, then two. |
-| Reach `[0, 1]` | Two passes have added the first two numbers. | The call for two terms gives back `[0, 1]` in one step. |
-| Finish the list | Add one number per pass until the list has five. | As the answers come back, the waiting calls add `1`, then `2`, then `3`. |
+<a href="docs/diagrams/fibonacci-loop-and-recursion.svg"><img src="docs/diagrams/fibonacci-loop-and-recursion.svg" alt="The loop adds five terms in one call. Recursion asks for shorter lists and then appends terms as each call returns." width="100%"></a>
 
-**How to read it.** Follow one column from top to bottom. The loop adds to the list as it goes. The recursive version asks for smaller lists first, then adds the missing numbers on the way back.
+**How to read it.** Read each column from top to bottom as its own run. On the left, every numbered row is one turn inside the same `fibs(5)` call. On the right, the blue arrows show which calls start. The gold box shows where the calls stop getting smaller. The green rows show the lists that come back to the waiting calls. Both sides finish with `[0, 1, 1, 2, 3]`.
 
 ```bash
 # Test 0, 1, 2, 5, and 8 terms with both functions. Expect "Fibonacci: 10 checks passed."
@@ -58,15 +56,7 @@ node fibonacci.js --trace
 
 Merge Sort splits a list into halves until each piece is small enough to answer right away. A list with zero or one number is already sorted. Once two halves are sorted, the `merge` helper makes one new list by taking the smaller of the two numbers at the front.
 
-```mermaid
-flowchart TD
-  A["Start with [4, 1, 3, 2]"] --> B["Left half [4, 1]"]
-  A --> C["Right half [3, 2]"]
-  B --> D["Split into [4] and [1], then merge to [1, 4]"]
-  C --> E["Split into [3] and [2], then merge to [2, 3]"]
-  D --> F["Merge to [1, 2, 3, 4]"]
-  E --> F
-```
+<a href="docs/diagrams/drawn/odin-recursion-02-merge-sort.svg"><img src="docs/diagrams/drawn/odin-recursion-02-merge-sort.svg" alt="Merge Sort. The drawing follows Left half [4, 1]; Right half [3, 2]." width="100%"></a>
 
 **How to read it.** Start at the top. The two branches show the lists that get sorted separately. At the bottom, compare the fronts of `[1, 4]` and `[2, 3]`. Take `1`, then compare `4` with `2`. Take `2`, then `3`, then copy the remaining `4`.
 
